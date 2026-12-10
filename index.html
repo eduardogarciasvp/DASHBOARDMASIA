@@ -423,6 +423,20 @@
     .rep-page{page-break-after:always}
     .rep-page:last-child{page-break-after:auto}
   }
+  .secciones{grid-template-columns:repeat(3,minmax(0,1fr))}
+  body.sec-canales .tabs, body.sec-canales .ops-only{display:none!important}
+  #page8 .canales-panel{margin:14px 0;padding:16px;border:1px solid var(--linea);border-radius:12px;background:var(--blanco)}
+  #page8 h2, #page8 h3{font-family:'Barlow Condensed';color:var(--azul-tinta);margin:0 0 10px}
+  #page8 .canales-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+  #page8 label{display:grid;align-content:start;gap:5px;font-size:13px;font-weight:600}
+  #page8 input, #page8 select, #page8 textarea{width:100%;min-width:0;padding:8px;border:1px solid var(--linea);border-radius:8px;font:inherit}
+  #page8 textarea{resize:vertical}
+  #page8 details + details{margin-top:12px;padding-top:12px;border-top:1px solid var(--linea)}
+  #page8 summary{cursor:pointer;color:var(--azul);font-weight:700}
+  #page8 details > .canales-campos{margin-top:12px}
+  #page8 .canales-acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  #page8 button:disabled{padding:7px 11px;border:1px solid var(--linea);border-radius:8px;background:#f1f4f9;color:#53627a;cursor:not-allowed}
+  @media(max-width:640px){.secciones{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -463,6 +477,7 @@
   <nav class="secciones" aria-label="Secciones">
     <button id="secKpi" onclick="setSeccion('kpi')"><span class="si">📊</span><span><b>Dashboard</b></span></button>
     <button id="secOps" onclick="setSeccion('ops')"><span class="si">🛠</span><span><b>Operaciones</b><small>Departamento de eCommerce</small></span></button>
+    <button type="button" id="secCanales" aria-controls="page8" onclick="setSeccion('canales')"><span class="si" aria-hidden="true">🔗</span><span><b>Gestión de canales</b></span></button>
   </nav>
   <div class="tabs">
     <button class="tab on" id="tab1" onclick="setPage(1)">Detalle por plataforma</button>
@@ -704,6 +719,71 @@
     <button onclick="fpToggleAll()">Marcar/limpiar</button>
     <button class="prim" onclick="fpAplicar()">Aplicar</button>
   </div>
+  <section class="page" id="page8" aria-label="Gestión de canales">
+    <div class="canales-panel">
+      <p class="hint">Vista preliminar. Las conexiones y acciones comerciales aún no están disponibles.</p>
+      <div class="canales-campos">
+        <label>Empresa<select disabled><option value="">Seleccionar empresa</option></select></label>
+        <label>País<select disabled><option value="">Seleccionar país</option></select></label>
+        <label>Plataforma<select>
+          <option value="">Seleccionar plataforma</option>
+          <option>Shopify</option><option>Mercado Libre</option><option>eBay</option><option>Amazon</option>
+        </select></label>
+        <label>Cuenta<select disabled><option value="">Seleccionar cuenta</option></select></label>
+      </div>
+    </div>
+
+    <section class="canales-panel" aria-labelledby="canalesPublicaciones">
+      <h2 id="canalesPublicaciones">Publicaciones</h2>
+      <details open>
+        <summary>Gestión individual</summary>
+        <div class="canales-campos">
+          <label>SKU o ID de publicación<input type="text"></label>
+          <label>Título<input type="text"></label>
+          <label>Precio<input type="number" min="0" step="0.01"></label>
+          <label>Existencias<input type="number" min="0" step="1"></label>
+          <label>Peso (kg)<input type="number" min="0" step="0.001"></label>
+          <label>URL de fotografía<input type="url"></label>
+          <label>Descripción<textarea rows="2"></textarea></label>
+        </div>
+        <div class="canales-acciones"><button type="button" disabled>Consultar</button><button type="button" disabled>Crear publicación</button><button type="button" disabled>Guardar cambios</button><button type="button" disabled>Eliminar publicación</button></div>
+      </details>
+      <details>
+        <summary>Gestión masiva con Excel</summary>
+        <div class="canales-campos">
+          <label>Operación<select>
+            <option value="">Seleccionar operación</option>
+            <option>Crear publicaciones</option><option>Actualizar títulos</option><option>Actualizar precios</option>
+            <option>Actualizar existencias</option><option>Actualizar fotografías</option><option>Actualizar pesos</option>
+            <option>Actualizar descripciones</option><option>Eliminar publicaciones</option>
+          </select></label>
+          <label>Archivo Excel<input type="file" accept=".xlsx,.xls" disabled></label>
+        </div>
+        <div class="canales-acciones"><button type="button" disabled>Descargar plantilla</button><button type="button" disabled>Validar archivo</button><button type="button" disabled>Procesar archivo</button><button type="button" disabled>Exportar publicaciones</button></div>
+      </details>
+    </section>
+
+    <section class="canales-panel" aria-labelledby="canalesConexiones">
+      <h2 id="canalesConexiones">Conexiones API</h2>
+      <div class="canales-campos">
+        <label>Nombre de la cuenta<input type="text" disabled></label>
+        <label>URL de la tienda<input type="url" disabled></label>
+        <label>Estado de conexión<input type="text" placeholder="Sin conexión configurada" disabled></label>
+      </div>
+      <div class="canales-acciones"><button type="button" disabled>Configurar conexión</button><button type="button" disabled>Probar conexión</button></div>
+    </section>
+
+    <section class="canales-panel" aria-labelledby="canalesHistorial">
+      <h2 id="canalesHistorial">Monitor e historial</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Fecha</th><th>Cuenta</th><th>Operación</th><th>Responsable</th><th>Estado</th><th>Progreso</th><th>Resultado / error</th></tr></thead>
+          <tbody><tr><td colspan="7">No hay operaciones registradas.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
 </div>
 
 <!-- Modal de carga de publicaciones -->
@@ -1098,16 +1178,23 @@ function setMetrica(m){METRICA=m;
 // Cada sección tiene su enlace: …/#dashboard (también …/#kpi) y …/#operaciones
 var SECCION='kpi', SECCION_OPS_PAGE=1;
 const SECC_TXT={kpi:{h:'Dashboard <b>e-Commerce</b>',t:'Dashboard · E-commerce Masia Group'},
-                ops:{h:'Cumplimiento de <b>Publicaciones</b>',t:'Operaciones · Cumplimiento de Publicaciones · E-commerce Masia Group'}};
+                ops:{h:'Cumplimiento de <b>Publicaciones</b>',t:'Operaciones · Cumplimiento de Publicaciones · E-commerce Masia Group'},
+                canales:{h:'Gestión de <b>canales</b>',t:'Gestión de canales · E-commerce Masia Group'}};
 function seccionInicial(){
   const h=(location.hash||'').replace('#','').toLowerCase();
   if(h==='kpi'||h==='dashboard')return 'kpi';
   if(h.startsWith('oper')||h==='ops')return 'ops';
-  try{const g=localStorage.getItem('masia_seccion');if(g==='kpi'||g==='ops')return g;}catch(e){}
+  if(h==='gestion-de-canales')return 'canales';
+  try{const g=localStorage.getItem('masia_seccion');if(g==='kpi'||g==='ops'||g==='canales')return g;}catch(e){}
   return 'kpi';
 }
 function setSeccion(sec,sinHash){
-  SECCION=sec==='ops'?'ops':'kpi';
+  SECCION=sec==='ops'||sec==='canales'?sec:'kpi';
+  document.body.classList.toggle('sec-canales',SECCION==='canales');
+  const canales=document.getElementById('secCanales');
+  canales.classList.toggle('on',SECCION==='canales');
+  if(SECCION==='canales')canales.setAttribute('aria-current','page');
+  else canales.removeAttribute('aria-current');
   document.body.classList.toggle('sec-kpi',SECCION==='kpi');
   document.body.classList.toggle('sec-ops',SECCION==='ops');
   document.getElementById('secKpi').classList.toggle('on',SECCION==='kpi');
@@ -1115,13 +1202,13 @@ function setSeccion(sec,sinHash){
   document.getElementById('hTitulo').innerHTML=SECC_TXT[SECCION].h;
   document.title=SECC_TXT[SECCION].t;
   try{localStorage.setItem('masia_seccion',SECCION);}catch(e){}
-  if(!sinHash){const nh=SECCION==='kpi'?'#dashboard':'#operaciones';if(location.hash!==nh)history.replaceState(null,'',nh);}
-  setPage(SECCION==='kpi'?6:SECCION_OPS_PAGE);
+  if(!sinHash){const nh={kpi:'#dashboard',ops:'#operaciones',canales:'#gestion-de-canales'}[SECCION];if(location.hash!==nh)history.replaceState(null,'',nh);}
+  setPage(SECCION==='canales'?8:SECCION==='kpi'?6:SECCION_OPS_PAGE);
 }
 window.addEventListener('hashchange',()=>{const s=seccionInicial();if(s!==SECCION)setSeccion(s,true);});
 function setPage(n){PAGE=n;
-  if(n!==6)SECCION_OPS_PAGE=n;
-  for(let i=1;i<=7;i++){
+  if(n!==6&&n!==8)SECCION_OPS_PAGE=n;
+  for(let i=1;i<=8;i++){
     document.getElementById('page'+i).classList.toggle('on',n===i);
     const t=document.getElementById('tab'+i);if(t)t.classList.toggle('on',n===i);
   }
