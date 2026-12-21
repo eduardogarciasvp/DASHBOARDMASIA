@@ -436,6 +436,38 @@
   #page8 details > .canales-campos{margin-top:12px}
   #page8 .canales-acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   #page8 button:disabled{padding:7px 11px;border:1px solid var(--linea);border-radius:8px;background:#f1f4f9;color:#53627a;cursor:not-allowed}
+  #page8 [hidden]{display:none!important}
+  #page8 .gc-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:16px}
+  #page8 .gc-head h2{font-size:26px;margin:0}
+  #page8 .gc-head p,#page8 .gc-detail p{font-size:13px;color:var(--gris);margin:4px 0 12px}
+  #page8 .gc-state{white-space:nowrap;background:var(--amar-bg);color:#7A5B14;font-size:11px;font-weight:700;padding:5px 9px;border-radius:20px}
+  #page8 .gc-context .canales-campos{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #page8 .gc-caption{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--gris)}
+  #page8 .gc-link{background:none;border:0;color:var(--azul);font:inherit;font-weight:600;cursor:pointer}
+  #page8 .gc-nav{display:grid;grid-template-columns:1fr 1fr .8fr;gap:10px}
+  #page8 .gc-navbtn{display:flex;align-items:center;text-align:left;gap:10px;background:var(--blanco);color:var(--azul);border:1px solid var(--linea);border-radius:12px;padding:14px;cursor:pointer}
+  #page8 .gc-navbtn:hover,#page8 .gc-menu button:hover{border-color:var(--azul-2)}
+  #page8 .gc-navbtn.on{background:var(--azul);color:#fff;border-color:var(--azul);box-shadow:inset 0 -3px var(--ambar)}
+  #page8 .gc-navbtn b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:22px}
+  #page8 .gc-navbtn small{display:block;font:12px 'Inter',sans-serif;opacity:.85}
+  #page8 .gc-icon{display:grid;place-items:center;flex:0 0 36px;height:36px;border:1px solid currentColor;border-radius:9px;font-size:25px}
+  #page8 .gc-work{display:grid;grid-template-columns:245px minmax(0,1fr);gap:20px;padding:0;overflow:hidden}
+  #page8 .gc-work aside{padding:16px;background:#f7f9fc;border-right:1px solid var(--linea)}
+  #page8 .gc-work aside h3{font-size:20px}
+  #page8 .gc-menu{display:grid;gap:4px}
+  #page8 .gc-menu button{font:600 13px 'Inter',sans-serif;color:var(--tinta);text-align:left;padding:9px 10px;border:1px solid transparent;background:transparent;border-radius:7px;cursor:pointer}
+  #page8 .gc-menu button.on{background:#e8eef8;border-color:#d1dced;color:var(--azul)}
+  #page8 .gc-detail{padding:18px 20px 20px 0;min-width:0}
+  #page8 .gc-detail h2{font-size:26px;margin-bottom:2px}
+  #page8 .gc-mode{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  #page8 .gc-mode button{border:1px solid var(--linea);background:white;color:var(--azul);padding:7px 12px;border-radius:8px;font:600 12px 'Inter',sans-serif;cursor:pointer}
+  #page8 .gc-mode button.on{background:var(--azul);color:white;border-color:var(--azul)}
+  #page8 .gc-foot{color:var(--gris);font-size:12px;padding:0 3px}
+  #page8 .gc-detail .canales-campos{margin:12px 0}
+  #page8 .gc-detail .gc-wide{grid-column:1/-1}
+  #page8 .gc-detail button:disabled{opacity:.7}
+  @media(max-width:800px){#page8 .gc-context .canales-campos{grid-template-columns:1fr 1fr}#page8 .gc-nav{grid-template-columns:1fr}#page8 .gc-work{grid-template-columns:1fr;gap:0}#page8 .gc-work aside{border-right:0;border-bottom:1px solid var(--linea)}#page8 .gc-menu{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}#page8 .gc-detail{padding:16px}}
+  @media(max-width:420px){#page8 .gc-context .canales-campos{grid-template-columns:1fr}#page8 .gc-head{flex-wrap:wrap}}
   @media(max-width:640px){.secciones{grid-template-columns:1fr}}
 </style>
 </head>
@@ -708,6 +740,33 @@
     </div>
   </div>
 
+  <section class="page" id="page8" aria-label="Gestión de canales">
+    <div class="canales-panel gc-context">
+      <div class="gc-head"><div><h2>Seleccionar canal de venta</h2><p>Filtra por país, empresa y plataforma; luego elige la cuenta que deseas gestionar.</p></div><span class="gc-state">API pendiente</span></div>
+      <div class="canales-campos">
+        <label>País<select id="gcPais"><option value="">Todos los países</option></select></label>
+        <label>Empresa<select id="gcEmpresa"><option value="">Todas las empresas</option></select></label>
+        <label>Plataforma<select id="gcCanal"><option value="">Todas las plataformas</option></select></label>
+        <label>Canal / cuenta<select id="gcCuenta"><option value="">Seleccionar canal</option></select></label>
+      </div>
+      <div class="gc-caption"><span id="gcCount" aria-live="polite">Cargando canales…</span><button class="gc-link" type="button" id="gcClear">Limpiar filtros</button></div>
+    </div>
+    <nav class="gc-nav" aria-label="Acciones de canales">
+      <button type="button" class="gc-navbtn on" data-gc-tab="importar" aria-pressed="true"><span class="gc-icon">↑</span><span><b>Importar datos</b><small>Crear, actualizar y gestionar publicaciones</small></span></button>
+      <button type="button" class="gc-navbtn" data-gc-tab="exportar" aria-pressed="false"><span class="gc-icon">↓</span><span><b>Exportar datos</b><small>Ventas, publicidad, inventario y publicaciones</small></span></button>
+      <button type="button" class="gc-navbtn" data-gc-tab="historial" aria-pressed="false"><span class="gc-icon">≡</span><span><b>Historial</b><small>Seguimiento de operaciones</small></span></button>
+    </nav>
+    <div class="canales-panel gc-work" id="gcWork">
+      <aside><h3 id="gcMenuTitle">Importar datos</h3><div id="gcMenu" class="gc-menu"></div></aside>
+      <div class="gc-detail" id="gcDetail"></div>
+    </div>
+    <div class="canales-panel" id="gcHistory" hidden>
+      <h2>Historial de operaciones</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>Fecha</th><th>Canal</th><th>Operación</th><th>Responsable</th><th>Estado</th><th>Resultado</th></tr></thead><tbody><tr><td colspan="6" class="empty">No hay operaciones registradas.</td></tr></tbody></table></div>
+    </div>
+    <p class="gc-foot">Vista de diseño: puedes explorar los menús y completar campos. Las acciones de lectura, escritura y descarga estarán disponibles al conectar las APIs y definir los permisos.</p>
+  </section>
+
   <footer>Masia Group · Dashboard de cumplimiento e-commerce · 6 países · Datos demo editables</footer>
 </div>
 
@@ -719,70 +778,6 @@
     <button onclick="fpToggleAll()">Marcar/limpiar</button>
     <button class="prim" onclick="fpAplicar()">Aplicar</button>
   </div>
-  <section class="page" id="page8" aria-label="Gestión de canales">
-    <div class="canales-panel">
-      <p class="hint">Vista preliminar. Las conexiones y acciones comerciales aún no están disponibles.</p>
-      <div class="canales-campos">
-        <label>Empresa<select disabled><option value="">Seleccionar empresa</option></select></label>
-        <label>País<select disabled><option value="">Seleccionar país</option></select></label>
-        <label>Plataforma<select>
-          <option value="">Seleccionar plataforma</option>
-          <option>Shopify</option><option>Mercado Libre</option><option>eBay</option><option>Amazon</option>
-        </select></label>
-        <label>Cuenta<select disabled><option value="">Seleccionar cuenta</option></select></label>
-      </div>
-    </div>
-
-    <section class="canales-panel" aria-labelledby="canalesPublicaciones">
-      <h2 id="canalesPublicaciones">Publicaciones</h2>
-      <details open>
-        <summary>Gestión individual</summary>
-        <div class="canales-campos">
-          <label>SKU o ID de publicación<input type="text"></label>
-          <label>Título<input type="text"></label>
-          <label>Precio<input type="number" min="0" step="0.01"></label>
-          <label>Existencias<input type="number" min="0" step="1"></label>
-          <label>Peso (kg)<input type="number" min="0" step="0.001"></label>
-          <label>URL de fotografía<input type="url"></label>
-          <label>Descripción<textarea rows="2"></textarea></label>
-        </div>
-        <div class="canales-acciones"><button type="button" disabled>Consultar</button><button type="button" disabled>Crear publicación</button><button type="button" disabled>Guardar cambios</button><button type="button" disabled>Eliminar publicación</button></div>
-      </details>
-      <details>
-        <summary>Gestión masiva con Excel</summary>
-        <div class="canales-campos">
-          <label>Operación<select>
-            <option value="">Seleccionar operación</option>
-            <option>Crear publicaciones</option><option>Actualizar títulos</option><option>Actualizar precios</option>
-            <option>Actualizar existencias</option><option>Actualizar fotografías</option><option>Actualizar pesos</option>
-            <option>Actualizar descripciones</option><option>Eliminar publicaciones</option>
-          </select></label>
-          <label>Archivo Excel<input type="file" accept=".xlsx,.xls" disabled></label>
-        </div>
-        <div class="canales-acciones"><button type="button" disabled>Descargar plantilla</button><button type="button" disabled>Validar archivo</button><button type="button" disabled>Procesar archivo</button><button type="button" disabled>Exportar publicaciones</button></div>
-      </details>
-    </section>
-
-    <section class="canales-panel" aria-labelledby="canalesConexiones">
-      <h2 id="canalesConexiones">Conexiones API</h2>
-      <div class="canales-campos">
-        <label>Nombre de la cuenta<input type="text" disabled></label>
-        <label>URL de la tienda<input type="url" disabled></label>
-        <label>Estado de conexión<input type="text" placeholder="Sin conexión configurada" disabled></label>
-      </div>
-      <div class="canales-acciones"><button type="button" disabled>Configurar conexión</button><button type="button" disabled>Probar conexión</button></div>
-    </section>
-
-    <section class="canales-panel" aria-labelledby="canalesHistorial">
-      <h2 id="canalesHistorial">Monitor e historial</h2>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>Fecha</th><th>Cuenta</th><th>Operación</th><th>Responsable</th><th>Estado</th><th>Progreso</th><th>Resultado / error</th></tr></thead>
-          <tbody><tr><td colspan="7">No hay operaciones registradas.</td></tr></tbody>
-        </table>
-      </div>
-    </section>
-  </section>
 
 </div>
 
@@ -1216,6 +1211,7 @@ function setPage(n){PAGE=n;
   if(n===5&&SB)renderObjetivos();
   if(n===6&&SB)kpiAbrir();
   if(n===7&&SB){kpiPintarCargas();kpiAbrir();}
+  if(n===8)gcRefresh();
 }
 
 // ===== Carga de PUBLICACIONES (real) =====
@@ -2251,6 +2247,7 @@ async function cargarTodo(){
   OBJ_MAP={};if(!ot.error)(ot.data||[]).forEach(o=>OBJ_MAP[o.pais+'|'+o.empresa+'|'+o.canal]=o);
   CUSTOM_OBJS=op.error?[]:(op.data||[]);
   rebuildDATA(); render();
+  gcRefresh();
 }
 // Upsert tolerante: si la columna 'lineas' aún no existe en la base, guarda sin ella y avisa.
 async function upsertConLineas(tabla,filas,conflict){
@@ -2386,7 +2383,7 @@ async function kpiAbrir(force){
   catch(e){KPI.inv=[];KPI.faltaInv=true;}
   try{KPI.stk=KPI.inv.length?await kpiRpcTodo('stock_vs_publicaciones'):[];KPI.faltaStk=false;}
   catch(e){KPI.stk=[];KPI.faltaStk=true;}
-  kpiFiltros();kpiRender();kpiPintarCargas();
+  kpiFiltros();kpiRender();kpiPintarCargas();gcRefresh();
 }
 
 // ---- Filtros de selección múltiple (país · empresa · canal) + año ----
@@ -3331,6 +3328,96 @@ async function initApp(){
   if(session)await entrarApp();
   else ov.style.display='flex';
 }
+
+// Gestión de canales: diseño local, sin llamadas a APIs ni cambios comerciales.
+const GC_IMPORT=[
+ ['crear','Crear publicaciones','Crear una publicación nueva con los datos del producto.',['Título','Precio','Existencias','Marca','Categoría','Descripción']],
+ ['titulos','Actualizar títulos','Modificar los títulos de publicaciones existentes.',['Título nuevo']],
+ ['precios','Actualizar precios','Modificar el precio de venta.',['Precio nuevo','Moneda']],
+ ['stock','Actualizar existencias','Modificar las cantidades disponibles.',['Existencias']],
+ ['fotos','Actualizar fotografías','Agregar o reemplazar fotografías de una publicación.',['URL de fotografía','Posición']],
+ ['videos','Actualizar videos','Agregar o reemplazar el video de producto.',['URL de video']],
+ ['pesos','Actualizar peso y dimensiones','Modificar peso y medidas del producto.',['Peso (kg)','Largo (cm)','Ancho (cm)','Alto (cm)']],
+ ['descripciones','Actualizar descripciones','Modificar el contenido descriptivo.',['Descripción']],
+ ['estado','Activar / pausar publicaciones','Preparar cambios en el estado de publicación.',['Estado']],
+ ['eliminar','Eliminar publicaciones','Preparar el listado de publicaciones que se desea eliminar.',['Motivo']]
+];
+const GC_EXPORT=[
+ ['ventas','Ventas y pedidos','Órdenes, facturación, unidades y estado.'],
+ ['publicaciones','Publicaciones','ID de publicación, SKU, título, precio, estado y existencias.'],
+ ['publicidad','Publicidad y campañas','Campañas, clics, impresiones, inversión y ventas atribuidas.'],
+ ['trafico','Tráfico y rendimiento','Impresiones, visitas, CTR y conversión.'],
+ ['inventario','Inventario','SKU, existencias, precio y disponibilidad.'],
+ ['multimedia','Fotografías y videos','SKU, URLs, cantidad de fotografías y estado del video.'],
+ ['precios','Precios','SKU, ID, moneda y precio vigente.'],
+ ['envios','Envíos y logística','Pedidos, estado de envío y seguimiento.']
+];
+const GC={tab:'importar',importar:'crear',exportar:'ventas',mode:'masiva'};
+const gcEl=id=>document.getElementById(id);
+function gcRows(){
+  const map=new Map();
+  for(const r of [...COBROWS,...(ME?DATA:[]),...KPI.canales]){
+    if(!r.pais||!r.empresa||!r.canal)continue;
+    const key=JSON.stringify([r.pais,r.empresa,r.canal]);
+    map.set(key,{key,pais:r.pais,empresa:r.empresa,canal:r.canal});
+  }
+  return [...map.values()].sort((a,b)=>ORD_PAIS.indexOf(a.pais)-ORD_PAIS.indexOf(b.pais)||a.empresa.localeCompare(b.empresa)||a.canal.localeCompare(b.canal));
+}
+function gcOptions(el,opts,placeholder){
+  const old=el.value; el.replaceChildren(new Option(placeholder,''));
+  opts.forEach(([v,label])=>el.add(new Option(label,v)));
+  if(opts.some(([v])=>v===old))el.value=old;
+}
+function gcRefresh(){
+  const rows=gcRows(), filters=['pais','empresa','canal'], ids=['gcPais','gcEmpresa','gcCanal'];
+  const match=(r,except)=>filters.every((f,i)=>f===except||!gcEl(ids[i]).value||gcEl(ids[i]).value===r[f]);
+  // Los filtros se limitan entre sí y la lista final usa las combinaciones existentes.
+  filters.forEach((f,i)=>{
+    const vals=[...new Set(rows.filter(r=>match(r,f)).map(r=>r[f]))];
+    gcOptions(gcEl(ids[i]),vals.map(v=>[v,f==='pais'?(FLAGS[v]||'')+' '+v:v]),['Todos los países','Todas las empresas','Todas las plataformas'][i]);
+  });
+  const visible=rows.filter(r=>match(r));
+  gcOptions(gcEl('gcCuenta'),visible.map(r=>[r.key,r.pais+' · '+r.empresa+' · '+r.canal]),'Seleccionar canal');
+  gcEl('gcCount').textContent=visible.length?visible.length+' canales disponibles'+(gcEl('gcCuenta').value?' · Cuenta seleccionada':''):(ME?'No hay canales para estos filtros.':'Los canales se mostrarán después de iniciar sesión.');
+}
+function gcField(label){
+  let type=/precio|existencias|peso|largo|ancho|alto|posición/i.test(label)?'number':/URL/i.test(label)?'url':'text';
+  if(label==='Descripción'||label==='Motivo')return '<label class="gc-wide">'+label+'<textarea rows="3"></textarea></label>';
+  if(label==='Estado')return '<label>Estado<select><option value="">Seleccionar estado</option><option>Activo</option><option>Pausado</option></select></label>';
+  return '<label>'+label+'<input type="'+type+'"'+(type==='number'?' min="0" step="any"':'')+'></label>';
+}
+function gcRender(){
+  document.querySelectorAll('[data-gc-tab]').forEach(b=>{const on=b.dataset.gcTab===GC.tab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  gcEl('gcWork').hidden=GC.tab==='historial';gcEl('gcHistory').hidden=GC.tab!=='historial';
+  if(GC.tab==='historial')return;
+  const imp=GC.tab==='importar', list=imp?GC_IMPORT:GC_EXPORT, item=list.find(x=>x[0]===GC[GC.tab]);
+  gcEl('gcMenuTitle').textContent=imp?'Importar datos':'Exportar datos';
+  gcEl('gcMenu').innerHTML=list.map(x=>'<button type="button" data-gc-action="'+x[0]+'" class="'+(x===item?'on':'')+'" aria-pressed="'+(x===item)+'">'+x[1]+'</button>').join('');
+  let form='<h2>'+item[1]+'</h2><p>'+item[2]+'</p>';
+  if(imp){
+    form+='<div class="gc-mode"><button type="button" data-gc-mode="masiva" class="'+(GC.mode==='masiva'?'on':'')+'" aria-pressed="'+(GC.mode==='masiva')+'">Carga masiva · Excel / CSV</button><button type="button" data-gc-mode="individual" class="'+(GC.mode==='individual'?'on':'')+'" aria-pressed="'+(GC.mode==='individual')+'">Gestión individual</button></div>';
+    if(GC.mode==='masiva')form+='<div class="canales-campos"><label class="gc-wide">Archivo Excel o CSV<input type="file" accept=".xlsx,.xls,.csv" disabled></label></div><div class="canales-acciones"><button disabled>Descargar plantilla</button><button disabled>Validar archivo</button><button disabled>Vista previa</button><button disabled>Procesar archivo</button></div>';
+    else form+='<div class="canales-campos"><label>SKU<input type="text"></label><label>ID de publicación<input type="text"></label>'+item[3].map(gcField).join('')+'</div><div class="canales-acciones"><button disabled>Consultar publicación</button><button disabled>Vista previa</button><button disabled>'+(item[0]==='eliminar'?'Eliminar publicación':item[0]==='crear'?'Crear publicación':'Guardar cambios')+'</button></div>';
+  }else{
+    form+='<div class="canales-campos">'+( ['ventas','publicidad','trafico','envios'].includes(item[0])?'<label>Desde<input type="date"></label><label>Hasta<input type="date"></label>':'<label>SKU o ID (opcional)<input type="text"></label><label>Estado<select><option value="">Todos</option><option>Activo</option><option>Inactivo</option></select></label>')+
+    (item[0]==='publicidad'?'<label>Tipo de reporte<select><option value="">Seleccionar</option><option>Campañas</option><option>Publicaciones</option><option>Palabras clave</option><option>Ubicaciones</option></select></label>':'')+
+    '<label>Formato<select><option>Excel (.xlsx)</option><option>CSV (.csv)</option></select></label></div><div class="canales-acciones"><button disabled>Consultar datos</button><button disabled>Generar reporte</button><button disabled>Descargar archivo</button></div>';
+  }
+  gcEl('gcDetail').innerHTML=form;
+}
+function gcInit(){
+  ['gcPais','gcEmpresa','gcCanal','gcCuenta'].forEach(id=>gcEl(id).addEventListener('change',gcRefresh));
+  gcEl('gcClear').addEventListener('click',()=>{['gcPais','gcEmpresa','gcCanal','gcCuenta'].forEach(id=>gcEl(id).value='');gcRefresh();});
+  gcEl('page8').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.gcTab){GC.tab=b.dataset.gcTab;gcRender();}
+    if(b.dataset.gcAction){GC[GC.tab]=b.dataset.gcAction;gcRender();}
+    if(b.dataset.gcMode){GC.mode=b.dataset.gcMode;gcRender();}
+  });
+  gcRender();gcRefresh();
+}
+
+gcInit();
 setSeccion(seccionInicial(),true);
 initApp();
 </script>
